@@ -1,0 +1,1785 @@
+{
+  "schemaVersion": 1,
+  "reportKind": "apollo-agent-report",
+  "reportId": "apollo-1501945767591431572-1796300671641-zi5o0g2z:agent",
+  "sourceReportId": "apollo-1501945767591431572-1796300671641-zi5o0g2z",
+  "generatedAt": "2026-12-03T12:24:31.641Z",
+  "suggestedFileName": "Anastasiia-Lazko_03-12-2026_15-24-31_agent.json",
+  "user": {
+    "id": "1501945767591431572",
+    "name": "Anastasiia Lazko",
+    "slug": "Anastasiia-Lazko"
+  },
+  "plugin": {
+    "name": "Apollo",
+    "version": "0.3.0"
+  },
+  "figma": {
+    "fileKey": null,
+    "fileName": "[MW] Кредитная заявка E2E",
+    "editorType": "figma"
+  },
+  "scan": {
+    "channel": "Desktop",
+    "pageType": null,
+    "startedAt": "2026-12-03T12:24:21.179Z",
+    "finishedAt": "2026-12-03T12:24:31.641Z",
+    "durationMs": 10462,
+    "selection": [
+      {
+        "nodeId": "965:43145",
+        "name": "Modal",
+        "nodeType": "FRAME",
+        "path": "Валидации / Modal",
+        "componentKey": null
+      }
+    ],
+    "settings": {
+      "shellAuditEnabled": false,
+      "experimentalContractV2Enabled": false
+    }
+  },
+  "summary": {
+    "scannedComponents": 38,
+    "problemOccurrenceCount": 44,
+    "categoryCounts": {
+      "deprecatedComponents": 0,
+      "deprecatedStyles": 0,
+      "customStyles": 30,
+      "updates": 1,
+      "customizations": 0,
+      "localComponents": 0,
+      "detachedComponents": 0,
+      "presets": 0,
+      "technicalComponents": 0,
+      "currentComponents": 25,
+      "wrongChannel": 13,
+      "themization": 0
+    },
+    "includedFindingCount": 44,
+    "omittedCurrentComponentCount": 25
+  },
+  "guidance": {
+    "purpose": "Use this compact Apollo audit report to compare deterministic audit facts with design-system patterns and produce prioritized recommendations.",
+    "expectedOutput": "Return a table-like recommendation list with priority, affected area, evidence, rationale, and suggested next action.",
+    "notes": [
+      "Apollo facts are deterministic audit output; do not reinterpret expected/allowed customization changes as problems.",
+      "currentComponents are intentionally omitted from findings and represented only as coverage counts.",
+      "Variant/state changes with properties starting with variant. are first-class evidence and should be surfaced explicitly before derived visual changes.",
+      "Values of properties starting with variant. are component state labels, not user-facing copy. Do not apply copywriting/status wording patterns to them unless an exact rule targets the same variant property and value change.",
+      "Status model wording rules apply to visible text/content fields, not to component variant labels such as variant.Type=Processing.",
+      "When referenceValue is null, phrase the change as an observed state without a reference baseline rather than as a confirmed pattern violation.",
+      "Do not infer additional pattern violations from a nearby pattern unless the change has assessment.ruleId or an exact matched rule for that property.",
+      "Screen-, composition-, and package-level instructions from componentContexts are contextual constraints. Do not attach them to an atomic change unless that change contains the exact component rule or assessment.ruleId.",
+      "For customization findings, use change.node as the affected nested layer/component; finding.node is the audited root selection.",
+      "For customization findings, each item in finding.changes is an independent recommendation candidate. If one finding contains several changes, evaluate every change separately instead of selecting only the first or most visible change.",
+      "Every change with assessment.verdict=violation must appear in the main recommendation table as its own row, even when the same finding also contains another pattern violation.",
+      "Every change with a componentRules entry where ruleKind=design-rule, authority.status=active, severity=error, and matchKind=exact_component_rule must appear in the main recommendation table as its own row. Use the component contract ruleId as the evidence when no pattern link exists.",
+      "If the recommendation table is shortened, never omit high-priority exact pattern violations or component-contract design-rule violations.",
+      "When rendering values, use change.referenceValue and change.actualValue as the human-readable values. Raw technical ids are preserved separately in referenceRawValue and actualRawValue for evidence only.",
+      "Never infer that a numeric, color, radius, opacity, or layout value is manual from referenceValue != actualValue alone. Use change.bindingStatus and actualBinding as the binding evidence.",
+      "bindingStatus=unbound confirms a missing actual variable binding. bindingStatus=different-binding confirms a variable substitution. bindingStatus=unresolved-binding or missing-reference-binding requires a manual check and must not be described as a confirmed manual override.",
+      "A bindingStatus=unbound finding remains a violation even when the current raw value numerically matches the reference or a valid responsive mode. Describe it as a detached variable, not as spacing from another mode.",
+      "When actualBinding names a collection and resolved mode, report that variable/mode evidence. A value produced by the same variable in another mode is mode context, not a manual layer override.",
+      "change.context.surfaceContext is deterministic evidence about the nearest resolvable containing surface. Use its kind and tokenName only when an exact contextual component rule targets the same variant property; kind=unknown does not confirm any surface requirement.",
+      "Do not invent usage rationale, action examples, or allowed scenarios that are not present in this report or in an exact pattern source quote.",
+      "If assessment.ruleId is null, do not write \"the pattern confirms\" unless an external pattern lookup returned an exact rule for the same property.",
+      "If a pattern source states a prohibition, do not rewrite it as conditional permission.",
+      "When exact pattern context is available, include the pattern name and link in the recommendation table.",
+      "Pattern examples and anti-examples are not rules; treat them as contextual_example unless an explicit rule text covers the same property/change.",
+      "You may raise severity only when pattern lookup returns match_kind=exact_rule for the same property/change and the exact rule has severity=error or an explicit prohibition in the source quote.",
+      "You may also raise severity when change.componentRules contains a component-contract design-rule with authority.status=active, severity=error, and matchKind=exact_component_rule for the same property/change. Missing, draft, or malformed authority never confirms a violation.",
+      "Do not raise severity for change.componentRules with severity=info; mention them as classification/context notes for the same change instead of treating them as violations.",
+      "Do not omit a reported customization only because all matched componentRules are info-level. Surface it as an informational explanation, a manual-check item, or merge it explicitly with a related violation.",
+      "If assessment.ruleId is null but change.componentRules contains matched info rules, do not say there is no context; say the component rule explains classification but does not confirm a violation.",
+      "When pattern lookup returns match_kind=no_rule or found=false, do not use pattern-agent rationale as a rule; still provide an Apollo-based manual-check recommendation without claiming pattern confirmation.",
+      "The presets category is informational. Preset usage is allowed by default and must not be reported as a violation unless there is a separate customization finding or exact rule for the changed preset property.",
+      "Do not recommend replacing preset components with base components solely because the component appears in the presets category.",
+      "Use node.id and node.path as evidence anchors for manual follow-up in Figma."
+    ]
+  },
+  "categorySummaries": {
+    "deprecatedComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "deprecatedStyles": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "medium"
+    },
+    "customStyles": {
+      "totalCount": 30,
+      "includedCount": 30,
+      "severityHint": "medium"
+    },
+    "updates": {
+      "totalCount": 1,
+      "includedCount": 1,
+      "severityHint": "medium"
+    },
+    "customizations": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "medium"
+    },
+    "localComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "detachedComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "presets": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "low"
+    },
+    "technicalComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "low"
+    },
+    "wrongChannel": {
+      "totalCount": 13,
+      "includedCount": 13,
+      "severityHint": "high"
+    },
+    "themization": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    }
+  },
+  "findings": [
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81233",
+        "name": "Time",
+        "type": "TEXT",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Left Side / Time",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81233",
+        "name": "Time",
+        "type": "TEXT",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Left Side / Time",
+        "visible": true
+      },
+      "style": {
+        "name": "14/17 px · Semibold · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81236",
+        "name": "Cellular",
+        "type": "BOOLEAN_OPERATION",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Cellular",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81237",
+        "name": "Cellular_Connection-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Cellular / Cellular_Connection-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81238",
+        "name": "Cellular_Connection-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Cellular / Cellular_Connection-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81239",
+        "name": "Cellular_Connection-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Cellular / Cellular_Connection-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81240",
+        "name": "Cellular_Connection-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Cellular / Cellular_Connection-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81241",
+        "name": "Wifi",
+        "type": "BOOLEAN_OPERATION",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Wifi",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81242",
+        "name": "Wifi-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Wifi / Wifi-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81243",
+        "name": "Wifi-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Wifi / Wifi-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81244",
+        "name": "Wifi-path",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Wifi / Wifi-path",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81246",
+        "name": "Union",
+        "type": "BOOLEAN_OPERATION",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Battery / Union",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81247",
+        "name": "Border",
+        "type": "RECTANGLE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Battery / Union / Border",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw stroke",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "stroke"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81248",
+        "name": "Cap",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Battery / Union / Cap",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43146;208:81249",
+        "name": "Capacity",
+        "type": "RECTANGLE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeStatusBar / Right Side / Icons / Battery / Capacity",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "965:43151",
+        "name": "NativeSafariBottom",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "965:43151",
+        "name": "NativeSafariBottom",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom",
+        "visible": true
+      },
+      "style": {
+        "name": "Фон (Background blur)",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "effect:Фон (Background blur)"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80821",
+        "name": "TabBar",
+        "type": "FRAME",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80821",
+        "name": "TabBar",
+        "type": "FRAME",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar",
+        "visible": true
+      },
+      "style": {
+        "name": "Тень (Drop shadow)",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "effect:Тень (Drop shadow)"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80823",
+        "name": "SF Symbol / lock.fill",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar / URL / SF Symbol / lock.fill",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80824",
+        "name": "URL",
+        "type": "TEXT",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar / URL / URL",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80824",
+        "name": "URL",
+        "type": "TEXT",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar / URL / URL",
+        "visible": true
+      },
+      "style": {
+        "name": "17/22 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80825",
+        "name": "SF Symbol / arrow.clockwise",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar / SF Symbol / arrow.clockwise",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80826",
+        "name": "SF Symbol / textformat.size",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tab Container / TabBar / SF Symbol / textformat.size",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80829",
+        "name": "SF Symbol / chevron.left",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tabs / _Tab Bar Item / SF Symbol / chevron.left",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80831",
+        "name": "SF Symbol / chevron.right",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tabs / _Tab Bar Item / SF Symbol / chevron.right",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80833",
+        "name": "SF Symbol / share.and.arrow.up",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tabs / _Tab Bar Item / SF Symbol / share.and.arrow.up",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80835",
+        "name": "SF Symbol / book",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tabs / _Tab Bar Item / SF Symbol / book",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80837",
+        "name": "SF Symbol / square.on.square",
+        "type": "VECTOR",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / Tabs / _Tab Bar Item / SF Symbol / square.on.square",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I965:43151;208:80839",
+        "name": "Home Indicator",
+        "type": "RECTANGLE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / NativeSafariBottom / HomeIndicator / Home Indicator",
+        "visible": true
+      },
+      "style": {
+        "name": "Raw fill",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "updates",
+      "severityHint": "medium",
+      "title": "Доступна новая версия компонента",
+      "node": {
+        "id": "I965:43150;118707:8517;965:43168",
+        "name": "Preset",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalFooter / FooterContent / Content overlap / Preset",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43150",
+          "I965:43150;118707:8517",
+          "I965:43150;118707:8517;965:43167"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] Preset",
+        "key": "8e144e030cbf8b41602724570b57345391e2dde2",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "Axis=Horizontal, PrimaryButton=True, SecondaryButton=False",
+        "key": "8e144e030cbf8b41602724570b57345391e2dde2"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [
+        "library-update-available"
+      ],
+      "libraryFreshness": {
+        "status": "update-available",
+        "reason": "remote-component-update-available",
+        "componentKey": "8e144e030cbf8b41602724570b57345391e2dde2",
+        "currentComponentId": "957:13129",
+        "latestComponentId": "914:6374"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "965:43148",
+        "name": "[M] UniversalModalHeader",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalHeader",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147"
+        ]
+      },
+      "component": {
+        "name": "[M] UniversalModalHeader",
+        "key": "a52ab528629c109be95cbb0d1fca0d26fc076daa",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "Content=True, Custom=False, FilledBg=True",
+        "key": "a52ab528629c109be95cbb0d1fca0d26fc076daa"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "a52ab528629c109be95cbb0d1fca0d26fc076daa",
+        "currentComponentId": "882:2283",
+        "latestComponentId": "882:2283"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43148;50305:25045",
+        "name": "🔩 [M] Preset",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalHeader / 🔩 [M] Preset",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43148"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] Preset",
+        "key": "df40a3a6c97e52f564bdc903a626dc7e2fbf36c4",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "Cross=True, Back=False, LeftTitle=True, CentredTitle=False, Subtitle=False",
+        "key": "df40a3a6c97e52f564bdc903a626dc7e2fbf36c4"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "965:43149",
+        "name": "[M] UniversalModalBody",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147"
+        ]
+      },
+      "component": {
+        "name": "[M] UniversalModalBody",
+        "key": "b5a9e84ef0ade6f3613e4fafab267ebd516be4c7",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "[M] UniversalModalBody",
+        "key": "b5a9e84ef0ade6f3613e4fafab267ebd516be4c7"
+      },
+      "comparisonIssues": [
+        "Нет данных для заливка в снапшоте для «[M] UniversalModalBody / BodyContent / SwapContent»",
+        "Нет данных для обводка в снапшоте для «[M] UniversalModalBody / BodyContent / SwapContent»",
+        "Нет данных для толщины обводки в снапшоте для «[M] UniversalModalBody / BodyContent / SwapContent»"
+      ],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "b5a9e84ef0ade6f3613e4fafab267ebd516be4c7",
+        "currentComponentId": "957:13198",
+        "latestComponentId": "957:13198"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43156",
+        "name": "[M] TitleView",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] TitleView",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153"
+        ]
+      },
+      "component": {
+        "name": "[M] TitleView",
+        "key": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02",
+        "library": "Web _ Corp Components",
+        "sourceFile": "web/components/web-corp/Web _ Corp Components -- TitleView.json"
+      },
+      "variant": {
+        "name": "View=Small, Skeleton=False",
+        "key": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02",
+        "currentComponentId": "479:20536",
+        "latestComponentId": "479:20536"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43156;37705:55976",
+        "name": "[M] RightAddon",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] TitleView / [M] RightAddon",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153",
+          "I965:43149;118707:6996;965:43156"
+        ]
+      },
+      "component": {
+        "name": "[M] RightAddon",
+        "key": "e2ec4b99a47418b20b81936599f713e48681fcc8",
+        "library": "Web _ Corp Components",
+        "sourceFile": "web/components/web-corp/Web _ Corp Components -- TitleView.json"
+      },
+      "variant": {
+        "name": "Type=Link",
+        "key": "e2ec4b99a47418b20b81936599f713e48681fcc8"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43158",
+        "name": "[M] Input",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] Input",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153"
+        ]
+      },
+      "component": {
+        "name": "[M] Input",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Input.json"
+      },
+      "variant": {
+        "name": "Size=56, FilledState=False, ActiveState=False, DisabledState=False, ErrorState=True, OuterLabel=True",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "currentComponentId": "960:713",
+        "latestComponentId": "960:713"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43160",
+        "name": "[M] TitleView",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] TitleView",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153"
+        ]
+      },
+      "component": {
+        "name": "[M] TitleView",
+        "key": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02",
+        "library": "Web _ Corp Components",
+        "sourceFile": "web/components/web-corp/Web _ Corp Components -- TitleView.json"
+      },
+      "variant": {
+        "name": "View=Small, Skeleton=False",
+        "key": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "2a7ff9ecfca8d440fa3a4422df7a1d8c0a97fe02",
+        "currentComponentId": "479:20536",
+        "latestComponentId": "479:20536"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43160;37705:55976",
+        "name": "[M] RightAddon",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] TitleView / [M] RightAddon",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153",
+          "I965:43149;118707:6996;965:43160"
+        ]
+      },
+      "component": {
+        "name": "[M] RightAddon",
+        "key": "e2ec4b99a47418b20b81936599f713e48681fcc8",
+        "library": "Web _ Corp Components",
+        "sourceFile": "web/components/web-corp/Web _ Corp Components -- TitleView.json"
+      },
+      "variant": {
+        "name": "Type=Link",
+        "key": "e2ec4b99a47418b20b81936599f713e48681fcc8"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43162",
+        "name": "[M] Input",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] Input",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153"
+        ]
+      },
+      "component": {
+        "name": "[M] Input",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Input.json"
+      },
+      "variant": {
+        "name": "Size=56, FilledState=False, ActiveState=False, DisabledState=False, ErrorState=True, OuterLabel=True",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "currentComponentId": "960:713",
+        "latestComponentId": "960:713"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43149;118707:6996;965:43164",
+        "name": "[M] Input",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalBody / BodyContent / SwapContent / [M] Input",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43149",
+          "I965:43149;118707:6996",
+          "I965:43149;118707:6996;965:43153"
+        ]
+      },
+      "component": {
+        "name": "[M] Input",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Input.json"
+      },
+      "variant": {
+        "name": "Size=56, FilledState=False, ActiveState=False, DisabledState=False, ErrorState=True, OuterLabel=True",
+        "key": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "b32abd85d50714858d4b9b1d8e2975ab4ebb12bf",
+        "currentComponentId": "960:713",
+        "latestComponentId": "960:713"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "965:43150",
+        "name": "[M] UniversalModalFooter",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalFooter",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147"
+        ]
+      },
+      "component": {
+        "name": "[M] UniversalModalFooter",
+        "key": "9673b7042df3c04378832f3b2cf04a1dc7c09762",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "Custom=True, Content=True, FilledBg=True",
+        "key": "9673b7042df3c04378832f3b2cf04a1dc7c09762"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "9673b7042df3c04378832f3b2cf04a1dc7c09762",
+        "currentComponentId": "914:6383",
+        "latestComponentId": "914:6383"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43150;118707:8517;965:43168",
+        "name": "Preset",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalFooter / FooterContent / Content overlap / Preset",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43150",
+          "I965:43150;118707:8517",
+          "I965:43150;118707:8517;965:43167"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] Preset",
+        "key": "8e144e030cbf8b41602724570b57345391e2dde2",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- UniversalModal.json"
+      },
+      "variant": {
+        "name": "Axis=Horizontal, PrimaryButton=True, SecondaryButton=False",
+        "key": "8e144e030cbf8b41602724570b57345391e2dde2"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [
+        "library-update-available"
+      ],
+      "libraryFreshness": {
+        "status": "update-available",
+        "reason": "remote-component-update-available",
+        "componentKey": "8e144e030cbf8b41602724570b57345391e2dde2",
+        "currentComponentId": "957:13129",
+        "latestComponentId": "914:6374"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I965:43150;118707:8517;965:43168;50472:17170",
+        "name": "[M] Button",
+        "type": "INSTANCE",
+        "pageName": "     ↳Сбор API-ключей на 1 шаге анкеты",
+        "path": "Валидации / Modal / [M] UniversalModal / [M] UniversalModalFooter / FooterContent / Content overlap / Preset / [M] Button",
+        "visible": true,
+        "ancestorNodeIds": [
+          "965:43145",
+          "965:43147",
+          "965:43150",
+          "I965:43150;118707:8517",
+          "I965:43150;118707:8517;965:43167",
+          "I965:43150;118707:8517;965:43168"
+        ]
+      },
+      "component": {
+        "name": "[M] Button",
+        "key": "d5c2304aede89a2a8dc7512677bd0a77114a3cdd",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Button.json"
+      },
+      "variant": {
+        "name": "View=Primary, Size=56, Shape=Rectangular, SingleIcon=False, DisabledState=False",
+        "key": "d5c2304aede89a2a8dc7512677bd0a77114a3cdd"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    }
+  ],
+  "componentContexts": [
+    {
+      "componentKey": "web-core.button",
+      "summary": "Button — семейство action controls. Apollo должен трактовать изменения Button variant как component property changes, а ручные изменения style/token/layout как layer customizations.",
+      "criticalBaselines": [],
+      "agentInstructions": [],
+      "includedComponents": [
+        "[D] Button",
+        "[D] Button_Inverted",
+        "[M] Button",
+        "[M] Button_Inverted",
+        "🔄 [D][Corporate] Button",
+        "🔄 [D][Corporate] Button_Inverted",
+        "🔄 [M][Corporate] Button",
+        "🔄 [M][Corporate] Button_Inverted",
+        "🔩 Addon",
+        "🔩 Addon"
+      ],
+      "componentSemantics": [],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*",
+          "variant.View",
+          "variant.Size",
+          "variant.Shape",
+          "variant.SingleIcon",
+          "variant.DisabledState"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent",
+          "layout.padding",
+          "layout.itemSpacing"
+        ],
+        "baselinePolicy": "Если component property изменилась, сравнивай ручные layer overrides с baseline текущего actual-состояния компонента, а не с исходным reference baseline.",
+        "slotProperties": [
+          "LeftAddon.variant.Type",
+          "RightAddon.variant.Type"
+        ],
+        "ordering": [
+          "component-property",
+          "slot-property",
+          "layer-property"
+        ]
+      },
+      "overrideContext": {
+        "resetModel": {
+          "componentProperties": [
+            "variant.View",
+            "variant.Size",
+            "variant.Shape",
+            "variant.SingleIcon",
+            "variant.DisabledState"
+          ],
+          "layerProperties": [
+            "fills",
+            "strokes",
+            "strokeWeight",
+            "cornerRadius",
+            "opacity",
+            "layout.padding",
+            "layout.itemSpacing",
+            "styles.text",
+            "typography"
+          ],
+          "dependencyPolicy": "При reset component property layer differences, вызванные только этой property, могут исчезнуть автоматически. Ручные layer overrides должны оставаться независимо сбрасываемыми, пока reset родительской property не уберёт их target state."
+        },
+        "publicApi": {
+          "components": [],
+          "aliases": null,
+          "codeExports": []
+        }
+      }
+    },
+    {
+      "componentKey": "web-core.input",
+      "summary": "Input — семейство text fields. Apollo должен трактовать изменения состояния Input как component property changes, а ручные изменения style/token/layout как layer customizations. Text content может требовать редакторской проверки по pattern.",
+      "criticalBaselines": [],
+      "agentInstructions": [],
+      "includedComponents": [
+        "[D] Input",
+        "[D] Input_Inverted",
+        "[M] Input",
+        "[M] Input_Inverted",
+        "🔄 [D][Corporate] Input",
+        "🔄 [D][Corporate] Input_Inverted",
+        "🔄 [M][AO] Input",
+        "🔄 [M][AO] Input_Inverted"
+      ],
+      "componentSemantics": [],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*",
+          "variant.Size",
+          "variant.FilledState",
+          "variant.ActiveState",
+          "variant.DisabledState",
+          "variant.ErrorState",
+          "variant.OuterLabel"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent",
+          "strokeWeight",
+          "layout.padding",
+          "layout.itemSpacing"
+        ],
+        "baselinePolicy": "Если component property изменилась, сравнивай ручные layer overrides с baseline текущего actual-состояния компонента, а не с исходным reference baseline.",
+        "slotProperties": [
+          "LeftAddon1.variant.Type",
+          "LeftAddon2.variant.Type",
+          "RightAddon1.variant.Type",
+          "RightAddon2.variant.Type",
+          "Placeholder.variant.Accent"
+        ],
+        "contentProperties": [
+          "Label.characters",
+          "Placeholder.characters",
+          "HintMessage.characters"
+        ],
+        "ordering": [
+          "component-property",
+          "slot-property",
+          "layer-property",
+          "content-property"
+        ]
+      },
+      "overrideContext": {
+        "resetModel": {
+          "componentProperties": [
+            "variant.Size",
+            "variant.FilledState",
+            "variant.ActiveState",
+            "variant.DisabledState",
+            "variant.ErrorState",
+            "variant.OuterLabel"
+          ],
+          "layerProperties": [
+            "fills",
+            "strokes",
+            "strokeWeight",
+            "cornerRadius",
+            "opacity",
+            "layout.padding",
+            "layout.itemSpacing",
+            "styles.text",
+            "typography"
+          ],
+          "dependencyPolicy": "При reset состояния компонента layer differences, вызванные только этим состоянием, могут исчезнуть автоматически. Ручные layer overrides должны оставаться независимо сбрасываемыми, пока reset родительского состояния не уберёт их target state."
+        },
+        "publicApi": {
+          "components": [],
+          "aliases": null,
+          "codeExports": []
+        }
+      }
+    },
+    {
+      "componentKey": "web-core.universal-modal",
+      "summary": "Сгенерированный контекст компонента. Для рекомендаций используй exact component rules и pattern rules; не выводи дизайн-запреты только из этого сгенерированного контекста.",
+      "criticalBaselines": [
+        "Заголовок модального окна задаётся через активную конфигурацию [D] UniversalModalHeader и его declared title/MiddleSlot content. Не дублируй заголовок ручным Text-узлом в BodyContent.",
+        "BodyContent должен иметь width=Fill и height=Hug. Fixed height допустима только при фактическом overflow и явно выбранном scroll-сценарии.",
+        "Scrollbar в [D] UniversalModalBody выключен, когда body-content полностью помещается в доступную высоту. Его включают только при подтверждённом вертикальном overflow.",
+        "Overlap у [D] UniversalModalHeader и [D] UniversalModalFooter выключен в нескроллируемом modal. Он включается только когда scroll-content действительно заезжает под фиксированные header или footer."
+      ],
+      "agentInstructions": [
+        "Перед сборкой модального окна прочитай component properties Header, Body и Footer; при наличии системного title preset используй его вместо ручной типографики.",
+        "Не оставляй Scrollbar, Overlap или fixed height как значения по умолчанию: проверь фактическую высоту body-content после наполнения слотa.",
+        "Для confirm-flow проверяй три состояния: entry action, confirmation и result; все action controls и menu/popover должны быть активными библиотечными компонентами."
+      ],
+      "includedComponents": [
+        "[D] UniversalModalFooter",
+        "[D] UniversalModalHeader",
+        "[M] UniversalModalFooter",
+        "[M] UniversalModalHeader",
+        "🔄  🔩 [D][Corporate] Preset",
+        "🔄 [D][Corporate] UniversalModalFooter",
+        "🔄 [M][Corporate]  UniversalModalFooter",
+        "🔄 🔩 [M][Corporate] Preset",
+        "🔩 [D] LeftAddon",
+        "🔩 [D] MiddleSlot",
+        "🔩 [D] Navigation",
+        "🔩 [D] Preset",
+        "🔩 [D] Presets",
+        "🔩 [D] RightAddon",
+        "🔩 [M] Preset",
+        "🔩 [M] Preset",
+        ".ScrollContentExample",
+        "[D] UniversalModalBody",
+        "[M] UniversalModalBody",
+        "🔩 [D] BodyContent",
+        "🔩 [D] BottomAddon",
+        "🔩 [D] FooterContent",
+        "🔩 [M] FooterContent",
+        "🔩 [M] ModalBody"
+      ],
+      "componentSemantics": [],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent"
+        ],
+        "baselinePolicy": "Сравнивай изменения layer с effective baseline текущего состояния компонента, если доступен host composition context."
+      },
+      "overrideContext": {
+        "resetModel": null,
+        "publicApi": null
+      }
+    },
+    {
+      "componentKey": "web-corp.title-view",
+      "summary": "TitleView — составная обёртка заголовка для сценария с основным заголовком, статусом и действиями. Компонент объединяет Title, Status, TitleAddon, RightAddon, выбор компании, Subtitle, TitleStatus и Button group в готовую DS-композицию.",
+      "criticalBaselines": [
+        "Nested [D]/[M] Button instances внутри Button group являются частью TitleView baseline; изменения variant дизайнером нужно показывать относительно TitleView effective baseline.",
+        "StatusPreset и Status внутри MainContent / Status являются ожидаемыми nested structures; само использование preset нормально, если preset не изменён за пределами его variant API.",
+        "View и Skeleton являются public TitleView component properties.",
+        "На странице допускается только один TitleView с View=xLarge.",
+        "Внешние отступы 40 px, 32 px и 12 px, определённые правилами TitleView, обязательны для соответствующих соседних блоков.",
+        "Если одновременно используются Status и TitleStatus, значения Type должны совпадать: Type определяет статусный цвет.",
+        "В View=xLarge primary-действия размещаются в Button group. В View=Large, Medium и Small primary-действия размещаются вне TitleView.",
+        "Запрет primary-действия в RightAddon применяется ко всем значениям View.",
+        "Частичная загрузка отдельных слотов допустима при Skeleton=False у родительского TitleView.",
+        "Для View=Large, Medium и Small доступны только Title, Subtitle, TitleAddon и RightAddon.",
+        "Holding обязателен для одиночного выбора компании, когда пользователь работает от группы компаний, а страница доступна только в моно-режиме.",
+        "Ручные изменения layout, sizing, типографики, цвета, прозрачности и других стилей корня и всего внутреннего дерева TitleView запрещены.",
+        "Для корня TitleView рекомендуется ширина Fill container и высота Hug contents; правило одинаково для desktop и mobile-web.",
+        "Порядок слотов Status -> Heading -> Holding -> Subtitle -> TitleStatus -> Button group обязателен.",
+        "В предусмотренных слотах разрешён instance swap на произвольные компоненты, если сохраняются порядок слотов и структура TitleView.",
+        "Корень TitleView не оформляется вручную и не может быть единой кликабельной поверхностью."
+      ],
+      "agentInstructions": [
+        "Не выводи pattern violations из примеров. Используй только exact rules и exact component contracts.",
+        "Используй component-property facts для variant changes и layer-property facts для styles/layout/paint changes.",
+        "Если nested diff принадлежит host wrapper и actual совпадает с effective baseline, не показывай его как designer customization.",
+        "Если actual отличается от effective baseline, показывай effectiveBaseline -> actual.",
+        "Для сценария заголовка со статусом и действиями рекомендуй настройку встроенных slots TitleView, а не внешнюю ручную композицию из отдельных локальных компонентов.",
+        "Не считай отсутствие опциональных Status, TitleStatus, TitleAddon, RightAddon, Subtitle или Button group нарушением без отдельного правила.",
+        "Если загружается только отдельный вложенный элемент, не требуй переключать весь TitleView в Skeleton=True.",
+        "Для View=Large, Medium и Small рекомендуй primary-действие вне TitleView, а не в RightAddon.",
+        "Не считай изменение label у Status нарушением, если Type корректен и нет отдельного текстового правила.",
+        "Не придумывай ограничения параметров FilterCompanySelect_Single: используй его собственный компонентный контракт, когда он будет доступен.",
+        "Для настроек View, addons, hint и singleIcon вложенных Button используй паттерн «Кнопки и группы кнопок»; не создавай отдельные ограничения TitleView.",
+        "Применяй правила p_title-view-editable.md как часть правил TitleView, когда обнаружен editable-сценарий.",
+        "Не требуй Enter, Escape или отдельные кнопки подтверждения и отмены без точного правила для конкретной платформы и сценария.",
+        "Не считай сам факт instance swap внутри предусмотренного слота нарушением; оценивай выбранный компонент по его собственному контракту.",
+        "Проверяй обязательный порядок слотов отдельно от содержимого каждого слота.",
+        "Не разрешай ручное оформление корня или внутренних слоёв TitleView и не предлагай делать весь TitleView кликабельным."
+      ],
+      "includedComponents": [
+        "[D] RightAddon",
+        "[D] RightAddonXL",
+        "[D] TitleAddon",
+        "[D] TitleAddonXL",
+        "[D] TitleStatus",
+        "[D] TitleView",
+        "[M] RightAddon",
+        "[M] RightAddonXL",
+        "[M] TitleAddon",
+        "[M] TitleAddonXL",
+        "[M] TitleStatus",
+        "[M] TitleView"
+      ],
+      "componentSemantics": [
+        {
+          "componentKey": "227149bd55130d69d63e33cd3c8c52ae3f4e7e19",
+          "name": "[M] TitleView",
+          "purpose": "Готовая mobile-web композиция заголовка страницы или секции с обязательным Title, статусами, дополнениями и контекстными действиями.",
+          "useWhen": [
+            "Нужно адаптивно собрать заголовочную область mobile-web из системных слотов TitleView."
+          ],
+          "doNotUseWhen": [
+            "Сценарию требуется специальный TitleViewMobile или простой текстовый заголовок без структуры TitleView."
+          ],
+          "relationship": "Mobile-web версия публичного TitleView; сохраняет семантику slots с мобильным baseline размеров и действий.",
+          "status": "approved",
+          "provenance": "design-system-author"
+        }
+      ],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent"
+        ],
+        "baselinePolicy": "Сравнивай изменения layer с effective baseline текущего состояния компонента, если доступен host composition context."
+      },
+      "overrideContext": {
+        "resetModel": {
+          "componentProperties": [
+            "variant.*"
+          ],
+          "layerProperties": [
+            "layout.*",
+            "styles.*",
+            "fill",
+            "stroke",
+            "radius",
+            "opacity",
+            "text.*"
+          ],
+          "dependencyPolicy": "Component-property reset и layer-property reset разделены. Layer reset должен использовать effective baseline после nested variant/materialization resolution."
+        },
+        "publicApi": {
+          "components": [
+            {
+              "name": "[D] RightAddon",
+              "key": "edd174301746415867bc998cd0c0322b68c6269c",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[D] RightAddonXL",
+              "key": "8edd3829b4b7091209299a5b5c838f0a159018aa",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[D] TitleAddon",
+              "key": "f32313498fd345a1a41584c8d9edc61c3e2053bf",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[D] TitleAddonXL",
+              "key": "b4cd3e21d108962a24b75aec2de71fba0672d63f",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[D] TitleStatus",
+              "key": "6a8aa56ae7c8b57b9d9dfbbf23af14c348d83763",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[D] TitleView",
+              "key": "fbc4ff889c9fe2db128bc76471f512271d4cc229",
+              "role": "main",
+              "platform": "desktop",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] RightAddon",
+              "key": "b762143a2872257a497f9c3e0a012a9bed92f9ca",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] RightAddonXL",
+              "key": "c1092f678271e7de3291bb5699eeab4ad43c7710",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] TitleAddon",
+              "key": "50d8b48cc1dcd4052efc7a151219578d1d993e2f",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] TitleAddonXL",
+              "key": "a40e2549a5a23e645fb38c2af4c15df0f6813153",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] TitleStatus",
+              "key": "e64c6d19cadc818b180b9176a51e3f65714b84b0",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            },
+            {
+              "name": "[M] TitleView",
+              "key": "227149bd55130d69d63e33cd3c8c52ae3f4e7e19",
+              "role": "main",
+              "platform": "mobile-web",
+              "status": "active",
+              "generationStatus": null,
+              "allowForNewLayouts": null
+            }
+          ],
+          "aliases": null,
+          "codeExports": []
+        }
+      }
+    }
+  ]
+}
