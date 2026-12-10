@@ -1,0 +1,1639 @@
+{
+  "schemaVersion": 1,
+  "reportKind": "apollo-agent-report",
+  "reportId": "apollo-1537730239232507444-1796935414672-yafdm50e:agent",
+  "sourceReportId": "apollo-1537730239232507444-1796935414672-yafdm50e",
+  "generatedAt": "2026-12-10T20:43:34.672Z",
+  "suggestedFileName": "Tatiana-Gileva_10-12-2026_23-43-34_agent.json",
+  "user": {
+    "id": "1537730239232507444",
+    "name": "Tatiana Gileva",
+    "slug": "Tatiana-Gileva"
+  },
+  "plugin": {
+    "name": "Apollo",
+    "version": "0.3.0"
+  },
+  "figma": {
+    "fileKey": null,
+    "fileName": "[W] [MW] A-ID ЮЛ",
+    "editorType": "figma"
+  },
+  "scan": {
+    "channel": "Desktop",
+    "pageType": null,
+    "startedAt": "2026-12-10T20:43:34.129Z",
+    "finishedAt": "2026-12-10T20:43:34.672Z",
+    "durationMs": 543,
+    "selection": [
+      {
+        "nodeId": "34510:163922",
+        "name": "TОТР",
+        "nodeType": "FRAME",
+        "path": "Adaptive | MW / TОТР",
+        "componentKey": null
+      }
+    ],
+    "settings": {
+      "shellAuditEnabled": false,
+      "experimentalContractV2Enabled": false
+    }
+  },
+  "summary": {
+    "scannedComponents": 18,
+    "problemOccurrenceCount": 50,
+    "categoryCounts": {
+      "deprecatedComponents": 0,
+      "deprecatedStyles": 0,
+      "customStyles": 36,
+      "updates": 1,
+      "customizations": 0,
+      "localComponents": 0,
+      "detachedComponents": 0,
+      "presets": 0,
+      "technicalComponents": 0,
+      "currentComponents": 5,
+      "wrongChannel": 12,
+      "themization": 1
+    },
+    "includedFindingCount": 50,
+    "omittedCurrentComponentCount": 5
+  },
+  "guidance": {
+    "purpose": "Use this compact Apollo audit report to compare deterministic audit facts with design-system patterns and produce prioritized recommendations.",
+    "expectedOutput": "Return a table-like recommendation list with priority, affected area, evidence, rationale, and suggested next action.",
+    "notes": [
+      "Apollo facts are deterministic audit output; do not reinterpret expected/allowed customization changes as problems.",
+      "currentComponents are intentionally omitted from findings and represented only as coverage counts.",
+      "Variant/state changes with properties starting with variant. are first-class evidence and should be surfaced explicitly before derived visual changes.",
+      "Values of properties starting with variant. are component state labels, not user-facing copy. Do not apply copywriting/status wording patterns to them unless an exact rule targets the same variant property and value change.",
+      "Status model wording rules apply to visible text/content fields, not to component variant labels such as variant.Type=Processing.",
+      "When referenceValue is null, phrase the change as an observed state without a reference baseline rather than as a confirmed pattern violation.",
+      "Do not infer additional pattern violations from a nearby pattern unless the change has assessment.ruleId or an exact matched rule for that property.",
+      "Screen-, composition-, and package-level instructions from componentContexts are contextual constraints. Do not attach them to an atomic change unless that change contains the exact component rule or assessment.ruleId.",
+      "For customization findings, use change.node as the affected nested layer/component; finding.node is the audited root selection.",
+      "For customization findings, each item in finding.changes is an independent recommendation candidate. If one finding contains several changes, evaluate every change separately instead of selecting only the first or most visible change.",
+      "Every change with assessment.verdict=violation must appear in the main recommendation table as its own row, even when the same finding also contains another pattern violation.",
+      "Every change with a componentRules entry where ruleKind=design-rule, authority.status=active, severity=error, and matchKind=exact_component_rule must appear in the main recommendation table as its own row. Use the component contract ruleId as the evidence when no pattern link exists.",
+      "If the recommendation table is shortened, never omit high-priority exact pattern violations or component-contract design-rule violations.",
+      "When rendering values, use change.referenceValue and change.actualValue as the human-readable values. Raw technical ids are preserved separately in referenceRawValue and actualRawValue for evidence only.",
+      "Never infer that a numeric, color, radius, opacity, or layout value is manual from referenceValue != actualValue alone. Use change.bindingStatus and actualBinding as the binding evidence.",
+      "bindingStatus=unbound confirms a missing actual variable binding. bindingStatus=different-binding confirms a variable substitution. bindingStatus=unresolved-binding or missing-reference-binding requires a manual check and must not be described as a confirmed manual override.",
+      "A bindingStatus=unbound finding remains a violation even when the current raw value numerically matches the reference or a valid responsive mode. Describe it as a detached variable, not as spacing from another mode.",
+      "When actualBinding names a collection and resolved mode, report that variable/mode evidence. A value produced by the same variable in another mode is mode context, not a manual layer override.",
+      "change.context.surfaceContext is deterministic evidence about the nearest resolvable containing surface. Use its kind and tokenName only when an exact contextual component rule targets the same variant property; kind=unknown does not confirm any surface requirement.",
+      "Do not invent usage rationale, action examples, or allowed scenarios that are not present in this report or in an exact pattern source quote.",
+      "If assessment.ruleId is null, do not write \"the pattern confirms\" unless an external pattern lookup returned an exact rule for the same property.",
+      "If a pattern source states a prohibition, do not rewrite it as conditional permission.",
+      "When exact pattern context is available, include the pattern name and link in the recommendation table.",
+      "Pattern examples and anti-examples are not rules; treat them as contextual_example unless an explicit rule text covers the same property/change.",
+      "You may raise severity only when pattern lookup returns match_kind=exact_rule for the same property/change and the exact rule has severity=error or an explicit prohibition in the source quote.",
+      "You may also raise severity when change.componentRules contains a component-contract design-rule with authority.status=active, severity=error, and matchKind=exact_component_rule for the same property/change. Missing, draft, or malformed authority never confirms a violation.",
+      "Do not raise severity for change.componentRules with severity=info; mention them as classification/context notes for the same change instead of treating them as violations.",
+      "Do not omit a reported customization only because all matched componentRules are info-level. Surface it as an informational explanation, a manual-check item, or merge it explicitly with a related violation.",
+      "If assessment.ruleId is null but change.componentRules contains matched info rules, do not say there is no context; say the component rule explains classification but does not confirm a violation.",
+      "When pattern lookup returns match_kind=no_rule or found=false, do not use pattern-agent rationale as a rule; still provide an Apollo-based manual-check recommendation without claiming pattern confirmation.",
+      "The presets category is informational. Preset usage is allowed by default and must not be reported as a violation unless there is a separate customization finding or exact rule for the changed preset property.",
+      "Do not recommend replacing preset components with base components solely because the component appears in the presets category.",
+      "Use node.id and node.path as evidence anchors for manual follow-up in Figma."
+    ]
+  },
+  "categorySummaries": {
+    "deprecatedComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "deprecatedStyles": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "medium"
+    },
+    "customStyles": {
+      "totalCount": 36,
+      "includedCount": 36,
+      "severityHint": "medium"
+    },
+    "updates": {
+      "totalCount": 1,
+      "includedCount": 1,
+      "severityHint": "medium"
+    },
+    "customizations": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "medium"
+    },
+    "localComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "detachedComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "high"
+    },
+    "presets": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "low"
+    },
+    "technicalComponents": {
+      "totalCount": 0,
+      "includedCount": 0,
+      "severityHint": "low"
+    },
+    "wrongChannel": {
+      "totalCount": 12,
+      "includedCount": 12,
+      "severityHint": "high"
+    },
+    "themization": {
+      "totalCount": 1,
+      "includedCount": 1,
+      "severityHint": "high"
+    }
+  },
+  "findings": [
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:792",
+        "name": "Background",
+        "type": "FRAME",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Background",
+        "visible": true
+      },
+      "style": {
+        "name": "2abd745750912eba34f3378bea94d04a4970cbad",
+        "key": "2abd745750912eba34f3378bea94d04a4970cbad",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:792",
+        "name": "Background",
+        "type": "FRAME",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Background",
+        "visible": true
+      },
+      "style": {
+        "name": "GLASS",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "effect:GLASS"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3264",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:1335",
+        "name": "1",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 1",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:1335",
+        "name": "1",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 1",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3271",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3272",
+        "name": "2",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 2",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3272",
+        "name": "2",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 2",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3281",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3282",
+        "name": "3",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 3",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3282",
+        "name": "3",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 3",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3292",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3293",
+        "name": "4",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 4",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3293",
+        "name": "4",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 4",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3295",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3296",
+        "name": "5",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 5",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3296",
+        "name": "5",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 5",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3298",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3299",
+        "name": "6",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 6",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3299",
+        "name": "6",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 6",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3323",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3324",
+        "name": "7",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 7",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3324",
+        "name": "7",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 7",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3326",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3327",
+        "name": "8",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 8",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3327",
+        "name": "8",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 8",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3329",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3330",
+        "name": "9",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 9",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3330",
+        "name": "9",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 9",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3353",
+        "name": "Rectangle 1",
+        "type": "RECTANGLE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / Rectangle 1",
+        "visible": true
+      },
+      "style": {
+        "name": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "key": "7832819854822cd19d963de108cdacfdbcd05a5e",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3354",
+        "name": "0",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 0",
+        "visible": true
+      },
+      "style": {
+        "name": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "key": "9f7bfce7006466efe6fb6c240ff1800d421c4fb9",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:3354",
+        "name": "0",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 0",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:1359",
+        "name": "􀆛",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 􀆛",
+        "visible": true
+      },
+      "style": {
+        "name": "828e5e25c1103130968944d33129bb24ab28bd6c",
+        "key": "828e5e25c1103130968944d33129bb24ab28bd6c",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;10929:1359",
+        "name": "􀆛",
+        "type": "TEXT",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Keys / Frame / Key / 􀆛",
+        "visible": true
+      },
+      "style": {
+        "name": "23/28 px · Regular · Proportional numbers",
+        "key": null,
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "typography"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;9544:6865",
+        "name": "Emoji",
+        "type": "VECTOR",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Emoji and Mic / Emoji",
+        "visible": true
+      },
+      "style": {
+        "name": "70c1b3e49b76554e58eebc3b24b5ef9ab4f721fe",
+        "key": "70c1b3e49b76554e58eebc3b24b5ef9ab4f721fe",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "customStyles",
+      "severityHint": "medium",
+      "title": "Кастомный стиль или raw-значение",
+      "node": {
+        "id": "I34510:164690;9544:6866",
+        "name": "Mic",
+        "type": "VECTOR",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / (n)Keyboard / Emoji and Mic / Mic",
+        "visible": true
+      },
+      "style": {
+        "name": "70c1b3e49b76554e58eebc3b24b5ef9ab4f721fe",
+        "key": "70c1b3e49b76554e58eebc3b24b5ef9ab4f721fe",
+        "library": null,
+        "sourceFile": null
+      },
+      "usage": "fill"
+    },
+    {
+      "category": "updates",
+      "severityHint": "medium",
+      "title": "Компонент требует обновления",
+      "node": {
+        "id": "34510:163927",
+        "name": "🔄 [M][Corporate] Confirmation",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925"
+        ]
+      },
+      "component": {
+        "name": "🔄 [M][Corporate] Confirmation",
+        "key": "8b39e24602164dd2fbead6b7136d9eab3e3506a8",
+        "library": "Web :: Core Authentication",
+        "sourceFile": "web/components/web-core/authentication/Web _ Core Authentication -- Confirmation.json"
+      },
+      "variant": {
+        "name": "Screen=Ввод кода (Initial)",
+        "key": "8b39e24602164dd2fbead6b7136d9eab3e3506a8"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [
+        "catalog-lifecycle"
+      ],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "8b39e24602164dd2fbead6b7136d9eab3e3506a8",
+        "currentComponentId": "35280:123988",
+        "latestComponentId": "35280:123988"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "34510:163927",
+        "name": "🔄 [M][Corporate] Confirmation",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925"
+        ]
+      },
+      "component": {
+        "name": "🔄 [M][Corporate] Confirmation",
+        "key": "8b39e24602164dd2fbead6b7136d9eab3e3506a8",
+        "library": "Web :: Core Authentication",
+        "sourceFile": "web/components/web-core/authentication/Web _ Core Authentication -- Confirmation.json"
+      },
+      "variant": {
+        "name": "Screen=Ввод кода (Initial)",
+        "key": "8b39e24602164dd2fbead6b7136d9eab3e3506a8"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [
+        "catalog-lifecycle"
+      ],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "8b39e24602164dd2fbead6b7136d9eab3e3506a8",
+        "currentComponentId": "35280:123988",
+        "latestComponentId": "35280:123988"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438",
+        "name": "CodeInputBlockCenter",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputBlockCenter",
+        "key": "e3a7fe4e6642bf66c8b3c7996e25bb49481b5edd",
+        "library": "Web :: Core Authentication",
+        "sourceFile": "web/components/web-core/authentication/Web _ Core Authentication -- Confirmation.json"
+      },
+      "variant": {
+        "name": "State=Default",
+        "key": "e3a7fe4e6642bf66c8b3c7996e25bb49481b5edd"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309",
+        "name": "[M] CodeInput",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438"
+        ]
+      },
+      "component": {
+        "name": "[M] CodeInput",
+        "key": "2493b4533c7d97379aad40b91e5584b2d2cc2bc9",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "Compact=False, ErrorState=False",
+        "key": "2493b4533c7d97379aad40b91e5584b2d2cc2bc9"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:44653",
+        "name": "🔩 [M] CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / 🔩 [M] CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "1954bfd2d4bcb1c538c5b9306c3cf921359f6d07",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=True, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "1954bfd2d4bcb1c538c5b9306c3cf921359f6d07"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:44654",
+        "name": "CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=False, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:44655",
+        "name": "CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=False, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:44656",
+        "name": "CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=False, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:44657",
+        "name": "CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=False, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1438;2:4309;777:59834",
+        "name": "CodeInputDigit",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / CodeInputBlockCenter / [M] CodeInput / Digits / CodeInputDigit",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1438",
+          "I34510:163927;9:1438;2:4309",
+          "I34510:163927;9:1438;2:4309;777:44652"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] CodeInputDigit",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- CodeInput.json"
+      },
+      "variant": {
+        "name": "ActiveState=False, FilledState=False, ErrorState=False, DisabledState=False",
+        "key": "35dae338b5d3a2091d6237f4531f64b39165d781"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1440",
+        "name": "BottomAddonCenter",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / BottomAddonCenter",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927"
+        ]
+      },
+      "component": {
+        "name": "🔩 [M] BottomAddonCenter",
+        "key": "45f7ebea6685eefacf68a4d6964b8e6e07c5a3b9",
+        "library": "Web :: Core Authentication",
+        "sourceFile": "web/components/web-core/authentication/Web _ Core Authentication -- Confirmation.json"
+      },
+      "variant": {
+        "name": "Content=Default",
+        "key": "45f7ebea6685eefacf68a4d6964b8e6e07c5a3b9"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "I34510:163927;9:1440;2:1898",
+        "name": "[M] Button",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation / BottomAddonCenter / [M] Button",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925",
+          "34510:163927",
+          "I34510:163927;9:1440"
+        ]
+      },
+      "component": {
+        "name": "[M] Button",
+        "key": "e5a7136d9b45b8d1e374b514f8d6f3320d4c07e4",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Button.json"
+      },
+      "variant": {
+        "name": "View=Text, Size=40, Shape=Rectangular, SingleIcon=False, DisabledState=False",
+        "key": "e5a7136d9b45b8d1e374b514f8d6f3320d4c07e4"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "not-applicable",
+        "reason": "instance-sublayer",
+        "componentKey": null,
+        "currentComponentId": null,
+        "latestComponentId": null
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "wrongChannel",
+      "severityHint": "high",
+      "title": "Компонент не из выбранного канала",
+      "node": {
+        "id": "34510:163929",
+        "name": "[M] Button",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / [M] Button",
+        "visible": true,
+        "ancestorNodeIds": [
+          "34510:163922",
+          "34510:163925"
+        ]
+      },
+      "component": {
+        "name": "[M] Button",
+        "key": "be251dedb408b3cae5fb6a8650538a6a1a310d51",
+        "library": "Web _ Core",
+        "sourceFile": "web/components/web-core/core/Web _ Core -- Button.json"
+      },
+      "variant": {
+        "name": "View=Transparent, Size=40, Shape=Rectangular, SingleIcon=False, DisabledState=False",
+        "key": "be251dedb408b3cae5fb6a8650538a6a1a310d51"
+      },
+      "comparisonIssues": [],
+      "updateReasons": [],
+      "libraryFreshness": {
+        "status": "current",
+        "reason": "remote-component-current",
+        "componentKey": "be251dedb408b3cae5fb6a8650538a6a1a310d51",
+        "currentComponentId": "34431:141786",
+        "latestComponentId": "34431:141786"
+      },
+      "localComponentOwner": null
+    },
+    {
+      "category": "themization",
+      "severityHint": "high",
+      "title": "Проблема темизации",
+      "node": {
+        "id": "34510:163927",
+        "name": "🔄 [M][Corporate] Confirmation",
+        "type": "INSTANCE",
+        "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+        "path": "Adaptive | MW / TОТР / Main / 🔄 [M][Corporate] Confirmation",
+        "visible": true
+      },
+      "kind": "corporateComponent",
+      "recommendation": "[M] Confirmation",
+      "component": {
+        "name": "🔄 [M][Corporate] Confirmation",
+        "key": "7709e48eac93f3d1896cb091b66845d1db80e30c",
+        "library": "Web :: Core Authentication",
+        "sourceFile": null
+      }
+    }
+  ],
+  "componentContexts": [
+    {
+      "componentKey": "web-core.button",
+      "summary": "Button — семейство action controls. Apollo должен трактовать изменения Button variant как component property changes, а ручные изменения style/token/layout как layer customizations.",
+      "criticalBaselines": [],
+      "agentInstructions": [],
+      "includedComponents": [
+        "[D] Button",
+        "[D] Button_Inverted",
+        "[M] Button",
+        "[M] Button_Inverted",
+        "🔄 [D][Corporate] Button",
+        "🔄 [D][Corporate] Button_Inverted",
+        "🔄 [M][Corporate] Button",
+        "🔄 [M][Corporate] Button_Inverted",
+        "🔩 Addon",
+        "🔩 Addon"
+      ],
+      "componentSemantics": [],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*",
+          "variant.View",
+          "variant.Size",
+          "variant.Shape",
+          "variant.SingleIcon",
+          "variant.DisabledState"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent",
+          "layout.padding",
+          "layout.itemSpacing"
+        ],
+        "baselinePolicy": "Если component property изменилась, сравнивай ручные layer overrides с baseline текущего actual-состояния компонента, а не с исходным reference baseline.",
+        "slotProperties": [
+          "LeftAddon.variant.Type",
+          "RightAddon.variant.Type"
+        ],
+        "ordering": [
+          "component-property",
+          "slot-property",
+          "layer-property"
+        ]
+      },
+      "overrideContext": {
+        "resetModel": {
+          "componentProperties": [
+            "variant.View",
+            "variant.Size",
+            "variant.Shape",
+            "variant.SingleIcon",
+            "variant.DisabledState"
+          ],
+          "layerProperties": [
+            "fills",
+            "strokes",
+            "strokeWeight",
+            "cornerRadius",
+            "opacity",
+            "layout.padding",
+            "layout.itemSpacing",
+            "styles.text",
+            "typography"
+          ],
+          "dependencyPolicy": "При reset component property layer differences, вызванные только этой property, могут исчезнуть автоматически. Ручные layer overrides должны оставаться независимо сбрасываемыми, пока reset родительской property не уберёт их target state."
+        },
+        "publicApi": {
+          "components": [],
+          "aliases": null,
+          "codeExports": []
+        }
+      }
+    },
+    {
+      "componentKey": "web-core.code-input",
+      "summary": "Сгенерированный контекст компонента. Для рекомендаций используй exact component rules и pattern rules; не выводи дизайн-запреты только из этого сгенерированного контекста.",
+      "criticalBaselines": [],
+      "agentInstructions": [],
+      "includedComponents": [
+        "[D] CodeInput",
+        "[D][Corporate] CodeInput",
+        "[M] CodeInput",
+        "🔩 [D] CodeInputDigit",
+        "🔩 [D] CodeInputDigit_Compact",
+        "🔩 [D][Corporate] CodeInputDigit",
+        "🔩 [D][Corporate] CodeInputDigit_Compact",
+        "🔩 [M] CodeInputDigit",
+        "🔩 [M] CodeInputDigit_Compact"
+      ],
+      "componentSemantics": [
+        {
+          "componentKey": "f8916eb79b04fdedfc00236024d83de6cabf37f1",
+          "name": "🔩 [M] CodeInputDigit",
+          "purpose": "Mobile",
+          "useWhen": [],
+          "doNotUseWhen": [],
+          "relationship": null,
+          "status": "source",
+          "provenance": "figma"
+        }
+      ],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent"
+        ],
+        "baselinePolicy": "Сравнивай изменения layer с effective baseline текущего состояния компонента, если доступен host composition context."
+      },
+      "overrideContext": {
+        "resetModel": null,
+        "publicApi": null
+      }
+    },
+    {
+      "componentKey": "web-core.confirmation",
+      "summary": "Сгенерированный контекст компонента. Для рекомендаций используй exact component rules и pattern rules; не выводи дизайн-запреты только из этого сгенерированного контекста.",
+      "criticalBaselines": [],
+      "agentInstructions": [],
+      "includedComponents": [
+        "🔩 [M] CodeInputBlockLeft",
+        "🔩 [M] CodeInputBlockCenter",
+        "🔩 [M] BottomAddonLeft",
+        "🔩 [M] BottomAddonCenter",
+        "🔩 [M] ResendBlockLeft",
+        "🔩 [M] ResendBlockCenter",
+        "🔩 [D] CodeInputBlockLeft",
+        "🔩 [D] CodeInputBlockCenter",
+        "🔩 [D] BottomAddonLeft",
+        "🔩 [D] BottomAddonCenter",
+        "🔩 [D] ResendBlockLeft",
+        "🔩 [D] ResendBlockCenter",
+        "🔩 [D][Corporate] CodeInputBlockCenter",
+        "🔩 [D][Corporate] ResendBlock",
+        "🔩 [M][Corporate] ResendBlock",
+        "🔄 [M][Corporate] Confirmation",
+        "🔄 [D][Corporate] Confirmation",
+        "🔄 [M][AO] Confirmation",
+        "🔄 [D][AO] Confirmation",
+        "[M] Confirmation",
+        "[D] Confirmation"
+      ],
+      "componentSemantics": [
+        {
+          "componentKey": "3219dceef3e4c0c5c05b4185ad2866e0d5ae1878",
+          "name": "🔩 [M] CodeInputBlockCenter",
+          "purpose": "Mobile",
+          "useWhen": [],
+          "doNotUseWhen": [],
+          "relationship": null,
+          "status": "source",
+          "provenance": "figma"
+        },
+        {
+          "componentKey": "114d8e3c4a25b7c045999dacf9416f92ecd8ef51",
+          "name": "🔩 [M] BottomAddonCenter",
+          "purpose": "Mobile",
+          "useWhen": [],
+          "doNotUseWhen": [],
+          "relationship": null,
+          "status": "source",
+          "provenance": "figma"
+        },
+        {
+          "componentKey": "bd060723cae4c48b1a70f3bab16e009bf886069b",
+          "name": "🔄 [M][Corporate] Confirmation",
+          "purpose": "🔄 Замени на актуальный",
+          "useWhen": [],
+          "doNotUseWhen": [],
+          "relationship": null,
+          "status": "source",
+          "provenance": "figma"
+        }
+      ],
+      "auditInterpretation": {
+        "componentProperties": [
+          "variant.*"
+        ],
+        "layerProperties": [
+          "fill",
+          "stroke",
+          "stroke.*",
+          "styles.text",
+          "layout.*",
+          "radius",
+          "opacity",
+          "opacityToken",
+          "effects.*",
+          "blend.mode",
+          "blendMode",
+          "clipsContent"
+        ],
+        "baselinePolicy": "Сравнивай изменения layer с effective baseline текущего состояния компонента, если доступен host composition context."
+      },
+      "overrideContext": {
+        "resetModel": null,
+        "publicApi": null
+      }
+    }
+  ]
+}
