@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "reportKind": "apollo-customizations-wip-report",
+  "reportId": "apollo-1537730239232507444-1796934981749-nscyksry:customizations-wip",
+  "sourceReportId": "apollo-1537730239232507444-1796934981749-nscyksry",
+  "generatedAt": "2026-12-10T20:36:21.749Z",
+  "suggestedFileName": "Tatiana-Gileva_10-12-2026_23-36-21_customizations-wip.json",
+  "user": {
+    "id": "1537730239232507444",
+    "name": "Tatiana Gileva",
+    "slug": "Tatiana-Gileva"
+  },
+  "plugin": {
+    "name": "Apollo",
+    "version": "0.3.0"
+  },
+  "figma": {
+    "fileKey": null,
+    "fileName": "[W] [MW] A-ID ЮЛ",
+    "editorType": "figma"
+  },
+  "scan": {
+    "channel": "Desktop",
+    "pageType": null,
+    "startedAt": "2026-12-10T20:36:10.774Z",
+    "finishedAt": "2026-12-10T20:36:21.749Z",
+    "durationMs": 10975,
+    "selection": [
+      {
+        "nodeId": "34420:114731",
+        "name": "[M] TOTP",
+        "nodeType": "FRAME",
+        "path": "Adaptive | MW / [M] TOTP",
+        "componentKey": null
+      }
+    ],
+    "settings": {
+      "shellAuditEnabled": false,
+      "experimentalContractV2Enabled": false
+    }
+  },
+  "summary": {
+    "scannedComponents": 38,
+    "componentCount": 4,
+    "changeCount": 8
+  },
+  "category": {
+    "id": "customizationsWip",
+    "title": "Кастомизации [WIP]",
+    "count": 4,
+    "changeCount": 8,
+    "items": [
+      {
+        "node": {
+          "id": "34420:114734",
+          "name": "🔒 [M] ButtonStack",
+          "type": "INSTANCE",
+          "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+          "path": "Adaptive | MW / [M] TOTP / 🔒 [M] ButtonStack",
+          "visible": true,
+          "ancestorNodeIds": [
+            "34420:114731"
+          ]
+        },
+        "component": {
+          "type": "component",
+          "name": "🔒 [M] ButtonStack",
+          "key": "6d3825f219d46dc6f02bc427ccb5bad8494a6c59",
+          "id": null,
+          "library": "Web _ Corp Components",
+          "sourceFile": "web/components/web-corp/Web _ Corp Components -- ButtonStack [M].json"
+        },
+        "variant": {
+          "type": "component-variant",
+          "name": "Presets=Group Vertical, Background=False",
+          "key": "6d3825f219d46dc6f02bc427ccb5bad8494a6c59",
+          "id": null,
+          "library": "Web _ Corp Components",
+          "sourceFile": "web/components/web-corp/Web _ Corp Components -- ButtonStack [M].json"
+        },
+        "comparisonIssues": [],
+        "updateReasons": [
+          "library-update-available"
+        ],
+        "libraryFreshness": {
+          "status": "update-available",
+          "reason": "remote-component-update-available",
+          "componentKey": "6d3825f219d46dc6f02bc427ccb5bad8494a6c59",
+          "currentComponentId": "34420:113408",
+          "latestComponentId": "35280:117179"
+        },
+        "localComponentOwner": null,
+        "changes": [
+          {
+            "node": {
+              "id": "I34420:114734;34796:35592",
+              "name": "[M] Button",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "Presets=Group Vertical, Background=False / Content / MainButtonStack / [M] Button",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.View",
+            "message": "view: Secondary → Primary",
+            "reference": {
+              "value": "Secondary",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "Primary",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:6d3825f219d46dc6f02bc427ccb5bad8494a6c59:other:variant.View:Secondary->Primary",
+            "context": {
+              "actualComponentKey": "d5c2304aede89a2a8dc7512677bd0a77114a3cdd",
+              "referenceComponentKey": null,
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "6d3825f219d46dc6f02bc427ccb5bad8494a6c59",
+              "actualNestedOwnerPath": "Presets=Group Vertical, Background=False",
+              "actualNestedOwnerRelativePath": "Content / MainButtonStack / [M] Button",
+              "nestedOwnerComponentKey": null,
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": null,
+              "nestedOwnerRelativePath": null,
+              "actualVariantProperties": {
+                "View": "Primary",
+                "Size": "56",
+                "Shape": "Rectangular",
+                "SingleIcon": "False",
+                "DisabledState": "False"
+              },
+              "referenceVariantProperties": {
+                "DisabledState": "False",
+                "Shape": "Rectangular",
+                "SingleIcon": "False",
+                "Size": "56",
+                "View": "Secondary"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.button.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              },
+              {
+                "ruleId": "component:web-core.button.variant-state-is-component-property",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения View, Size, Shape, SingleIcon и DisabledState являются component property changes и должны показываться как самостоятельные customizations.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              },
+              {
+                "ruleId": "component:web-core.button.desktop-safe-variants",
+                "severity": "error",
+                "source": "pattern-link",
+                "ruleKind": "design-rule",
+                "authority": {
+                  "status": "active",
+                  "provenance": "design-system-author",
+                  "revision": 2
+                },
+                "severityScope": null,
+                "appliesTo": "variant.View|variant.Size|variant.Shape",
+                "checkType": "deterministic",
+                "matchKind": null,
+                "changeScope": null,
+                "ruleText": "В desktop нельзя использовать Button variants и параметры, запрещённые button pattern.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "slot-property",
+              "groupTitle": "Параметры слота",
+              "displayName": null,
+              "priority": 15,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": {
+              "verdict": "violation",
+              "source": "component-contract",
+              "reasonCode": "component-contract-violation",
+              "ruleId": "component:web-core.button.desktop-safe-variants",
+              "message": "В desktop нельзя использовать Button variants и параметры, запрещённые button pattern.",
+              "remediation": null
+            }
+          },
+          {
+            "node": {
+              "id": "34420:114734",
+              "name": "🔒 [M] ButtonStack",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "Presets=Group Vertical, Background=False",
+              "visible": true
+            },
+            "kind": "layout",
+            "property": "layout.sizing.horizontal",
+            "message": "Ширина в auto-layout: Fixed → Fill",
+            "reference": {
+              "value": "Fixed",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "Fill",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:6d3825f219d46dc6f02bc427ccb5bad8494a6c59:layout:layout.sizing.horizontal:Fixed->Fill",
+            "context": {
+              "actualComponentKey": "6d3825f219d46dc6f02bc427ccb5bad8494a6c59",
+              "referenceComponentKey": null,
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": null,
+              "actualNestedOwnerPath": null,
+              "actualNestedOwnerRelativePath": null,
+              "nestedOwnerComponentKey": null,
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": null,
+              "nestedOwnerRelativePath": null,
+              "actualVariantProperties": {
+                "Presets": "Group Vertical",
+                "Background": "False"
+              },
+              "referenceVariantProperties": null,
+              "surfaceContext": {
+                "kind": "white",
+                "source": "ancestor-fill-color",
+                "nodeId": "34420:114731",
+                "nodeName": "[M] TOTP",
+                "tokenId": "VariableID:14ac29210fc546f67acfa8e0dfd252c210d0c78b/3541:157",
+                "tokenName": "base-bg/primary",
+                "color": "#FFFFFF"
+              }
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-corp.button-stack.layer-properties-use-effective-baseline",
+                "severity": "warning",
+                "source": "composition-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "layout.*|styles.text|fill|stroke|radius|opacity",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения layer/style внутри этого семейства компонентов нужно сравнивать с effective baseline текущего component variant и nested owner context.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              },
+              {
+                "ruleId": "component:web-corp.button-stack.root-sizing-and-padding-are-fixed",
+                "severity": "error",
+                "source": "owner-confirmed",
+                "ruleKind": "design-rule",
+                "authority": {
+                  "status": "active",
+                  "provenance": "design-system-author",
+                  "revision": 1
+                },
+                "severityScope": null,
+                "appliesTo": "layout.sizing.*|layout.padding",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Корень ButtonStack использует Fixed по горизонтали, Hug по высоте и padding 16 px по вертикали и 20 px по горизонтали. Эти значения принадлежат пресету.",
+                "remediation": "Верните Fixed/Hug и padding 16 px по вертикали, 20 px по горизонтали.",
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "layer-property",
+              "groupTitle": "Параметры слоя",
+              "displayName": null,
+              "priority": 20,
+              "resetAction": "reset-layer-properties",
+              "effectiveBaseline": "composition-contract"
+            },
+            "assessment": {
+              "verdict": "violation",
+              "source": "component-contract",
+              "reasonCode": "component-contract-violation",
+              "ruleId": "component:web-corp.button-stack.root-sizing-and-padding-are-fixed",
+              "message": "Корень ButtonStack использует Fixed по горизонтали, Hug по высоте и padding 16 px по вертикали и 20 px по горизонтали. Эти значения принадлежат пресету.",
+              "remediation": null
+            }
+          }
+        ]
+      },
+      {
+        "node": {
+          "id": "34420:114919",
+          "name": "[M] BottomSheetHeader",
+          "type": "INSTANCE",
+          "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+          "path": "Adaptive | MW / [M] TOTP / BottomSheet / [M] BottomSheetHeader",
+          "visible": true,
+          "ancestorNodeIds": [
+            "34420:114731",
+            "34420:114918"
+          ]
+        },
+        "component": {
+          "type": "component",
+          "name": "[M] BottomSheetHeader",
+          "key": "ac992f7795acabf78c991b26696a1592c2bee80d",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- BottomSheet.json"
+        },
+        "variant": {
+          "type": "component-variant",
+          "name": "FullHeight=False, Content=True",
+          "key": "ac992f7795acabf78c991b26696a1592c2bee80d",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- BottomSheet.json"
+        },
+        "comparisonIssues": [],
+        "updateReasons": [
+          "library-update-available"
+        ],
+        "libraryFreshness": {
+          "status": "update-available",
+          "reason": "remote-component-update-available",
+          "componentKey": "ac992f7795acabf78c991b26696a1592c2bee80d",
+          "currentComponentId": "28528:59357",
+          "latestComponentId": "35280:117912"
+        },
+        "localComponentOwner": null,
+        "changes": [
+          {
+            "node": {
+              "id": "I34420:114919;208:71802",
+              "name": "NavigationContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "FullHeight=False, Content=True / Cap / NavigationContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Custom",
+            "message": "custom: True → False",
+            "reference": {
+              "value": "True",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "False",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:ac992f7795acabf78c991b26696a1592c2bee80d:other:variant.Custom:True->False",
+            "context": {
+              "actualComponentKey": "3fa16c074e727e8ee6353547e8d34ea637e1b913",
+              "referenceComponentKey": "7ab615d86988a4deac72cd5d9875e46902f8c678",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "ac992f7795acabf78c991b26696a1592c2bee80d",
+              "actualNestedOwnerPath": "FullHeight=False, Content=True",
+              "actualNestedOwnerRelativePath": "Cap / NavigationContent",
+              "nestedOwnerComponentKey": "7ab615d86988a4deac72cd5d9875e46902f8c678",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "FullHeight=False, Content=True / Cap / NavigationContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "Cross": "False",
+                "Back": "False",
+                "Title": "Big",
+                "↳ Subtitle": "False"
+              },
+              "referenceVariantProperties": {
+                "↳ Subtitle": "False",
+                "Back": "False",
+                "Cross": "False",
+                "Custom": "True",
+                "Title": "None"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.bottom-sheet.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          },
+          {
+            "node": {
+              "id": "I34420:114919;208:71802",
+              "name": "NavigationContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "FullHeight=False, Content=True / Cap / NavigationContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Title",
+            "message": "title: None → Big",
+            "reference": {
+              "value": "None",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "Big",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:ac992f7795acabf78c991b26696a1592c2bee80d:other:variant.Title:None->Big",
+            "context": {
+              "actualComponentKey": "3fa16c074e727e8ee6353547e8d34ea637e1b913",
+              "referenceComponentKey": "7ab615d86988a4deac72cd5d9875e46902f8c678",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "ac992f7795acabf78c991b26696a1592c2bee80d",
+              "actualNestedOwnerPath": "FullHeight=False, Content=True",
+              "actualNestedOwnerRelativePath": "Cap / NavigationContent",
+              "nestedOwnerComponentKey": "7ab615d86988a4deac72cd5d9875e46902f8c678",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "FullHeight=False, Content=True / Cap / NavigationContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "Cross": "False",
+                "Back": "False",
+                "Title": "Big",
+                "↳ Subtitle": "False"
+              },
+              "referenceVariantProperties": {
+                "↳ Subtitle": "False",
+                "Back": "False",
+                "Cross": "False",
+                "Custom": "True",
+                "Title": "None"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.bottom-sheet.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          }
+        ]
+      },
+      {
+        "node": {
+          "id": "34420:114921",
+          "name": "[M] OptionListCell",
+          "type": "INSTANCE",
+          "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+          "path": "Adaptive | MW / [M] TOTP / BottomSheet / [M] BottomSheetBody / [M] OptionListCell",
+          "visible": true,
+          "ancestorNodeIds": [
+            "34420:114731",
+            "34420:114918",
+            "34420:114920"
+          ]
+        },
+        "component": {
+          "type": "component",
+          "name": "[M] OptionListCell",
+          "key": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- _ _ OptionsList.json"
+        },
+        "variant": {
+          "type": "component-variant",
+          "name": "LeftControl=False, RightControl=True",
+          "key": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- _ _ OptionsList.json"
+        },
+        "comparisonIssues": [],
+        "updateReasons": [
+          "library-update-available"
+        ],
+        "libraryFreshness": {
+          "status": "update-available",
+          "reason": "remote-component-update-available",
+          "componentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "currentComponentId": "28521:73233",
+          "latestComponentId": "35280:118139"
+        },
+        "localComponentOwner": null,
+        "changes": [
+          {
+            "node": {
+              "id": "I34420:114921;204:46979",
+              "name": "CellContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "LeftControl=False, RightControl=True / CellContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Custom",
+            "message": "custom: True → False",
+            "reference": {
+              "value": "True",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "False",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:631a16ec5a1b6f3affe66d51213e2b43fb14b9e2:other:variant.Custom:True->False",
+            "context": {
+              "actualComponentKey": "da00a67718bb6534c04084012c35c5a24395d260",
+              "referenceComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+              "actualNestedOwnerPath": "LeftControl=False, RightControl=True",
+              "actualNestedOwnerRelativePath": "CellContent",
+              "nestedOwnerComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "LeftControl=False, RightControl=True / CellContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "TopCaption": "False",
+                "BottomCaption": "False",
+                "Icon": "True"
+              },
+              "referenceVariantProperties": {
+                "BottomCaption": "False",
+                "Custom": "True",
+                "Icon": "False",
+                "TopCaption": "False"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.options-list.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          },
+          {
+            "node": {
+              "id": "I34420:114921;204:46979",
+              "name": "CellContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "LeftControl=False, RightControl=True / CellContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Icon",
+            "message": "icon: False → True",
+            "reference": {
+              "value": "False",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "True",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:631a16ec5a1b6f3affe66d51213e2b43fb14b9e2:other:variant.Icon:False->True",
+            "context": {
+              "actualComponentKey": "da00a67718bb6534c04084012c35c5a24395d260",
+              "referenceComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+              "actualNestedOwnerPath": "LeftControl=False, RightControl=True",
+              "actualNestedOwnerRelativePath": "CellContent",
+              "nestedOwnerComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "LeftControl=False, RightControl=True / CellContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "TopCaption": "False",
+                "BottomCaption": "False",
+                "Icon": "True"
+              },
+              "referenceVariantProperties": {
+                "BottomCaption": "False",
+                "Custom": "True",
+                "Icon": "False",
+                "TopCaption": "False"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.options-list.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          }
+        ]
+      },
+      {
+        "node": {
+          "id": "34420:114922",
+          "name": "[M] OptionListCell",
+          "type": "INSTANCE",
+          "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+          "path": "Adaptive | MW / [M] TOTP / BottomSheet / [M] BottomSheetBody / [M] OptionListCell",
+          "visible": true,
+          "ancestorNodeIds": [
+            "34420:114731",
+            "34420:114918",
+            "34420:114920"
+          ]
+        },
+        "component": {
+          "type": "component",
+          "name": "[M] OptionListCell",
+          "key": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- _ _ OptionsList.json"
+        },
+        "variant": {
+          "type": "component-variant",
+          "name": "LeftControl=False, RightControl=True",
+          "key": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "id": null,
+          "library": "Web _ Core",
+          "sourceFile": "web/components/web-core/core/Web _ Core -- _ _ OptionsList.json"
+        },
+        "comparisonIssues": [],
+        "updateReasons": [
+          "library-update-available"
+        ],
+        "libraryFreshness": {
+          "status": "update-available",
+          "reason": "remote-component-update-available",
+          "componentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+          "currentComponentId": "28521:73233",
+          "latestComponentId": "35280:118139"
+        },
+        "localComponentOwner": null,
+        "changes": [
+          {
+            "node": {
+              "id": "I34420:114922;204:46979",
+              "name": "CellContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "LeftControl=False, RightControl=True / CellContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Custom",
+            "message": "custom: True → False",
+            "reference": {
+              "value": "True",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "False",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:631a16ec5a1b6f3affe66d51213e2b43fb14b9e2:other:variant.Custom:True->False",
+            "context": {
+              "actualComponentKey": "da00a67718bb6534c04084012c35c5a24395d260",
+              "referenceComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+              "actualNestedOwnerPath": "LeftControl=False, RightControl=True",
+              "actualNestedOwnerRelativePath": "CellContent",
+              "nestedOwnerComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "LeftControl=False, RightControl=True / CellContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "TopCaption": "False",
+                "BottomCaption": "False",
+                "Icon": "True"
+              },
+              "referenceVariantProperties": {
+                "BottomCaption": "False",
+                "Custom": "True",
+                "Icon": "False",
+                "TopCaption": "False"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.options-list.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          },
+          {
+            "node": {
+              "id": "I34420:114922;204:46979",
+              "name": "CellContent",
+              "type": null,
+              "pageName": "[П] Вход с приложением аутентификатором (ТОТП) [4.12.2026 – ]",
+              "path": "LeftControl=False, RightControl=True / CellContent",
+              "visible": true
+            },
+            "kind": "other",
+            "property": "variant.Icon",
+            "message": "icon: False → True",
+            "reference": {
+              "value": "False",
+              "resource": null,
+              "binding": null
+            },
+            "actual": {
+              "value": "True",
+              "resource": null,
+              "binding": null
+            },
+            "bindingStatus": null,
+            "variableMode": null,
+            "signature": "component:631a16ec5a1b6f3affe66d51213e2b43fb14b9e2:other:variant.Icon:False->True",
+            "context": {
+              "actualComponentKey": "da00a67718bb6534c04084012c35c5a24395d260",
+              "referenceComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "referenceOrigin": "host",
+              "actualNestedOwnerComponentKey": "631a16ec5a1b6f3affe66d51213e2b43fb14b9e2",
+              "actualNestedOwnerPath": "LeftControl=False, RightControl=True",
+              "actualNestedOwnerRelativePath": "CellContent",
+              "nestedOwnerComponentKey": "b6418d4b906cd59e42e659c42267e246a6009f72",
+              "nestedOwnerComponentRole": null,
+              "nestedOwnerPath": "LeftControl=False, RightControl=True / CellContent",
+              "nestedOwnerRelativePath": "",
+              "actualVariantProperties": {
+                "Custom": "False",
+                "TopCaption": "False",
+                "BottomCaption": "False",
+                "Icon": "True"
+              },
+              "referenceVariantProperties": {
+                "BottomCaption": "False",
+                "Custom": "True",
+                "Icon": "False",
+                "TopCaption": "False"
+              },
+              "surfaceContext": null
+            },
+            "componentRules": [
+              {
+                "ruleId": "component:web-core.options-list.component-properties-are-first-class",
+                "severity": "info",
+                "source": "component-contract",
+                "ruleKind": null,
+                "authority": null,
+                "severityScope": null,
+                "appliesTo": "variant.*",
+                "checkType": "deterministic",
+                "matchKind": "exact_component_rule",
+                "changeScope": null,
+                "ruleText": "Изменения variant/property в этом семействе компонентов являются component-property customizations. Показывай их отдельно от производных визуальных изменений layer.",
+                "remediation": null,
+                "numericConstraint": null,
+                "requiredTokenSource": null
+              }
+            ],
+            "presentation": {
+              "scope": "component-property",
+              "groupTitle": "Параметры компонента",
+              "displayName": null,
+              "priority": 10,
+              "resetAction": "reset-component-properties",
+              "effectiveBaseline": null
+            },
+            "assessment": null
+          }
+        ]
+      }
+    ]
+  }
+}
